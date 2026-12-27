@@ -1,0 +1,97 @@
+# Copyright (C) 2025 Robert Amstadt
+# SPDX-License-Identifier: GPL-3.0-only
+
+@prefix doap:  <http://usefulinc.com/ns/doap#> .
+@prefix lv2:   <http://lv2plug.in/ns/lv2core#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+
+<http://looperlative.com/plugins/stereo_compressor>
+    a lv2:CompressorPlugin, lv2:Plugin ;
+    doap:name "Stereo Compressor" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-only> ;
+    lv2:project <http://looperlative.com/plugins/stereo_compressor> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [
+        a lv2:AudioPort, lv2:InputPort ;
+        lv2:index 0 ;
+        lv2:symbol "in_left" ;
+        lv2:name "Left Input"
+    ], [
+        a lv2:AudioPort, lv2:InputPort ;
+        lv2:index 1 ;
+        lv2:symbol "in_right" ;
+        lv2:name "Right Input"
+    ], [
+        a lv2:AudioPort, lv2:OutputPort ;
+        lv2:index 2 ;
+        lv2:symbol "out_left" ;
+        lv2:name "Left Output"
+    ], [
+        a lv2:AudioPort, lv2:OutputPort ;
+        lv2:index 3 ;
+        lv2:symbol "out_right" ;
+        lv2:name "Right Output"
+    ], [
+        a lv2:ControlPort, lv2:InputPort ;
+        lv2:index 4 ;
+        lv2:symbol "threshold" ;
+        lv2:name "Threshold" ;
+        lv2:default -20.0 ;
+        lv2:minimum -60.0 ;
+        lv2:maximum 0.0 ;
+        units:unit units:db
+    ], [
+        a lv2:ControlPort, lv2:InputPort ;
+        lv2:index 5 ;
+        lv2:symbol "ratio" ;
+        lv2:name "Ratio" ;
+        lv2:default 2.0 ;
+        lv2:minimum 1.0 ;
+        lv2:maximum 20.0
+    ], [
+        a lv2:ControlPort, lv2:InputPort ;
+        lv2:index 6 ;
+        lv2:symbol "attack" ;
+        lv2:name "Attack" ;
+        lv2:default 20.0 ;
+        lv2:minimum 0.1 ;
+        lv2:maximum 100.0 ;
+        units:unit units:ms
+    ], [
+        a lv2:ControlPort, lv2:InputPort ;
+        lv2:index 7 ;
+        lv2:symbol "release" ;
+        lv2:name "Release" ;
+        lv2:default 100.0 ;
+        lv2:minimum 10.0 ;
+        lv2:maximum 1000.0 ;
+        units:unit units:ms
+    ], [
+        a lv2:ControlPort, lv2:InputPort ;
+        lv2:index 8 ;
+        lv2:symbol "input_gain" ;
+        lv2:name "Input Gain" ;
+        lv2:default 0.0 ;
+        lv2:minimum -20.0 ;
+        lv2:maximum 20.0 ;
+        units:unit units:db
+    ], [
+        a lv2:ControlPort, lv2:InputPort ;
+        lv2:index 9 ;
+        lv2:symbol "output_gain" ;
+        lv2:name "Output Gain" ;
+        lv2:default 0.0 ;
+        lv2:minimum -20.0 ;
+        lv2:maximum 20.0 ;
+        units:unit units:db
+    ], [
+        a lv2:ControlPort, lv2:OutputPort ;
+        lv2:index 10 ;
+        lv2:symbol "gain_reduction" ;
+        lv2:name "Gain Reduction" ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 60.0 ;
+        units:unit units:db
+    ] .

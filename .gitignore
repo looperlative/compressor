@@ -1,0 +1,7 @@
+# Build products. The .ttl files here are made from the ones in ttl/.
+*.o
+*.so
+stereo_compressor.lv2/
+/build/
+/manifest.ttl
+/compressor.ttl
