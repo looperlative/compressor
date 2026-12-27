@@ -18,6 +18,20 @@ Requirements:
 make
 ```
 
+### For 64-bit ARM Linux
+
+Ubuntu's own ARM cross-compiler works (tested on Ubuntu 24.04):
+
+```sh
+sudo apt install make gcc-aarch64-linux-gnu lv2-dev pkg-config
+make clean
+make CC=aarch64-linux-gnu-gcc
+```
+
+This replaces any PC build in `stereo_compressor.lv2/`. Copy that directory to
+`~/.lv2/` on the ARM computer. Built on Ubuntu 24.04, the plugin needs glibc
+2.27 or newer there.
+
 ## Installation
 
 Install the plugin to your LV2 plugins directory:
